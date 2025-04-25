@@ -39,12 +39,7 @@ namespace Backend.Migrations
                     b.Property<int>("ProductID")
                         .HasColumnType("int");
 
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
-
                     b.HasKey("FavoriteProductID");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("FavoriteProducts");
                 });
@@ -111,16 +106,36 @@ namespace Backend.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("Backend.Data.Entities.FavoriteProduct", b =>
+            modelBuilder.Entity("FavoriteProductUser", b =>
                 {
-                    b.HasOne("Backend.Data.Entities.User", null)
-                        .WithMany("FavoriteProducts")
-                        .HasForeignKey("UserId");
+                    b.Property<int>("FavoriteProductId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("FavoriteProductId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("FavoriteProductUser");
                 });
 
-            modelBuilder.Entity("Backend.Data.Entities.User", b =>
+            modelBuilder.Entity("FavoriteProductUser", b =>
                 {
-                    b.Navigation("FavoriteProducts");
+                    b.HasOne("Backend.Data.Entities.FavoriteProduct", null)
+                        .WithMany()
+                        .HasForeignKey("FavoriteProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_FavoriteProductUser_FavoriteProducts_FavoriteProductId");
+
+                    b.HasOne("Backend.Data.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("FK_FavoriteProductUser_Users_UserId");
                 });
 #pragma warning restore 612, 618
         }
