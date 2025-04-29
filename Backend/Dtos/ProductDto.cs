@@ -2,6 +2,7 @@
 {
     public class ProductDto
     {
+        public int ProductID { get; set; }
         public string ProductName { get; set; }
         public DateTime SaleDate { get; set; }
         public double Price { get; set; }
