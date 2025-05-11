@@ -22,28 +22,6 @@ namespace Backend.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Backend.Data.Entities.FavoriteProduct", b =>
-                {
-                    b.Property<int>("FavoriteProductID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FavoriteProductID"));
-
-                    b.Property<DateTime>("FavoriteProductDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<short>("PriceChanging")
-                        .HasColumnType("smallint");
-
-                    b.Property<int>("ProductID")
-                        .HasColumnType("int");
-
-                    b.HasKey("FavoriteProductID");
-
-                    b.ToTable("FavoriteProducts");
-                });
-
             modelBuilder.Entity("Backend.Data.Entities.Product", b =>
                 {
                     b.Property<int>("ProductID")
@@ -62,9 +40,6 @@ namespace Backend.Migrations
 
                     b.Property<bool>("IsInStock")
                         .HasColumnType("bit");
-
-                    b.Property<short>("Popularity")
-                        .HasColumnType("smallint");
 
                     b.Property<double>("Price")
                         .HasColumnType("float");
@@ -101,9 +76,38 @@ namespace Backend.Migrations
                     b.Property<string>("Password")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("ProductID")
+                        .HasColumnType("int");
+
                     b.HasKey("UserId");
 
+                    b.HasIndex("ProductID");
+
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("FavoriteProduct", b =>
+                {
+                    b.Property<int>("FavoriteProductID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FavoriteProductID"));
+
+                    b.Property<DateTime>("FavoriteProductDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<short>("PriceChanging")
+                        .HasColumnType("smallint");
+
+                    b.Property<int>("ProductID")
+                        .HasColumnType("int");
+
+                    b.HasKey("FavoriteProductID");
+
+                    b.HasIndex("ProductID");
+
+                    b.ToTable("FavoriteProducts");
                 });
 
             modelBuilder.Entity("FavoriteProductUser", b =>
@@ -121,9 +125,27 @@ namespace Backend.Migrations
                     b.ToTable("FavoriteProductUser");
                 });
 
+            modelBuilder.Entity("Backend.Data.Entities.User", b =>
+                {
+                    b.HasOne("Backend.Data.Entities.Product", null)
+                        .WithMany("Users")
+                        .HasForeignKey("ProductID");
+                });
+
+            modelBuilder.Entity("FavoriteProduct", b =>
+                {
+                    b.HasOne("Backend.Data.Entities.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("FavoriteProductUser", b =>
                 {
-                    b.HasOne("Backend.Data.Entities.FavoriteProduct", null)
+                    b.HasOne("FavoriteProduct", null)
                         .WithMany()
                         .HasForeignKey("FavoriteProductId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -136,6 +158,11 @@ namespace Backend.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_FavoriteProductUser_Users_UserId");
+                });
+
+            modelBuilder.Entity("Backend.Data.Entities.Product", b =>
+                {
+                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }
