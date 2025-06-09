@@ -52,13 +52,13 @@ namespace Backend.Migrations
                     b.ToTable("FavoriteProducts");
                 });
 
-            modelBuilder.Entity("Backend.Data.Entities.Product", b =>
+            modelBuilder.Entity("Backend.Data.Entities.LSTMProduct", b =>
                 {
-                    b.Property<int>("ProductID")
+                    b.Property<int>("LSTMProductID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProductID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("LSTMProductID"));
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -71,6 +71,9 @@ namespace Backend.Migrations
                     b.Property<double>("Price")
                         .HasColumnType("float");
 
+                    b.Property<int>("ProductID")
+                        .HasColumnType("int");
+
                     b.Property<string>("ProductName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -78,12 +81,34 @@ namespace Backend.Migrations
                     b.Property<DateTime>("SaleDate")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("ProductID");
+                    b.HasKey("LSTMProductID");
 
-                    b.ToTable("Products");
+                    b.ToTable("LSTMProducts");
                 });
 
-            modelBuilder.Entity("Backend.Data.Entities.Product_KNN", b =>
+            modelBuilder.Entity("Backend.Data.Entities.User", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FirstName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("LastName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId");
+
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Backend.Data.Entities.XGBoostProduct", b =>
                 {
                     b.Property<int>("ProductId")
                         .ValueGeneratedOnAdd()
@@ -111,10 +136,6 @@ namespace Backend.Migrations
                     b.Property<int>("PPI")
                         .HasColumnType("int");
 
-                    b.Property<string>("ProductName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int>("RAM")
                         .HasColumnType("int");
 
@@ -127,34 +148,12 @@ namespace Backend.Migrations
 
                     b.HasKey("ProductId");
 
-                    b.ToTable("KNN_Products");
-                });
-
-            modelBuilder.Entity("Backend.Data.Entities.User", b =>
-                {
-                    b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("FirstName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("LastName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Password")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("UserId");
-
-                    b.ToTable("Users");
+                    b.ToTable("XGBoostProducts");
                 });
 
             modelBuilder.Entity("Backend.Data.Entities.FavoriteProduct", b =>
                 {
-                    b.HasOne("Backend.Data.Entities.Product", "Product")
+                    b.HasOne("Backend.Data.Entities.LSTMProduct", "Product")
                         .WithMany("FavoriteProducts")
                         .HasForeignKey("ProductID")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -171,7 +170,7 @@ namespace Backend.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Backend.Data.Entities.Product", b =>
+            modelBuilder.Entity("Backend.Data.Entities.LSTMProduct", b =>
                 {
                     b.Navigation("FavoriteProducts");
                 });
